@@ -24,5 +24,17 @@ namespace Лабораторная_1
         {
             return balance;
         }
+        public void Deposit(decimal amount)
+        {
+            if (amount < 0)
+            {
+                throw new ArgumentException("Сумма пополнения не может быть отрицательной.");
+            }
+            if (amount > maxAmount)
+            {
+                throw new ArgumentException($"Сумма пополнения не может превышать {maxAmount}.");
+            }
+            balance += amount;
+        }
     }
 }
