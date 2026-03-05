@@ -36,5 +36,21 @@ namespace Лабораторная_1
             }
             balance += amount;
         }
+        public void Withdraw(decimal amount)
+        {
+            if (amount < 0)
+            {
+                throw new ArgumentException("Сумма снятия не может быть отрицательной.");
+            }
+            if (amount > maxAmount)
+            {
+                throw new ArgumentException($"Сумма снятия не может превышать {maxAmount}.");
+            }
+            if (amount > balance)
+            {
+                throw new InvalidOperationException("Недостаточно средств на счёте.");
+            }
+            balance -= amount;
+        }
     }
 }
